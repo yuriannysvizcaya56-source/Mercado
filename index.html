@@ -723,3 +723,40 @@
             <span>${fmtMoney(h.total)}</span>
           </div>
           <div class="item-sub">${h.itemsCount} unidades • ${escapeHtml((h.items || []
+ • ${escapeHtml((h.items || []).join(', '))}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderAll() {
+      renderSummary();
+      renderPlan();
+      renderCart();
+      renderHistory();
+    }
+
+    function updateConnectionStatus() {
+      const el = document.getElementById('connStatus');
+      if (navigator.onLine) {
+        el.textContent = 'En línea';
+      } else {
+        el.textContent = 'Modo sin conexión';
+      }
+    }
+
+    window.addEventListener('online', updateConnectionStatus);
+    window.addEventListener('offline', updateConnectionStatus);
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(err => {
+          console.log('SW no registrado:', err);
+        });
+      });
+    }
+
+    updateConnectionStatus();
+    loadState();
+  </script>
+</body>
+</html>
