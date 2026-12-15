@@ -2,481 +2,724 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#FF6B6B" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FF8A80" />
   <title>Mi Mercado Smart</title>
-  <link rel="manifest" href="manifest.json" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <link rel="apple-touch-icon" href="./icon.png" />
   <style>
     :root {
-      --pastel-red: #FF6B6B;
-      --pastel-red-light: #FF8E8E;
-      --pastel-orange: #FFA053;
-      --pastel-orange-light: #FFB87D;
-      --pastel-blue: #5DA9E9;
-      --pastel-blue-light: #82C0F5;
-
-      --bg: #F9FBFC;
-      --card: #FFFFFF;
-      --text: #2C3E50;
-      --muted: #7F8C8D;
-      --border: #EBF0F5;
-      --success-pastel: #6ED3A6;
-      --danger-pastel: #FF7675;
+      --red-pastel: #FF8A80;
+      --red-soft: #FFE5E3;
+      --red-dark: #C94A40;
+      --orange-pastel: #FFBC80;
+      --orange-soft: #FFF0E0;
+      --orange-dark: #C46D24;
+      --blue-pastel: #8ECAE6;
+      --blue-soft: #E3F4FC;
+      --blue-dark: #2B6CB0;
+      --bg-app: #F8FAFC;
+      --card-bg: #FFFFFF;
+      --text-main: #2D3748;
+      --text-muted: #718096;
+      --border-soft: #E2E8F0;
+      --radius: 16px;
+      --shadow: 0 6px 18px rgba(45, 55, 72, 0.06);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 85px; }
-
-    .top-bar {
-      position: sticky; top: 0; z-index: 100;
-      background: linear-gradient(135deg, var(--pastel-red), var(--pastel-orange));
-      color: #fff; padding: 14px 16px;
-      box-shadow: 0 4px 12px rgba(255, 107, 107, 0.15);
-      transition: background 0.3s ease;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-    .top-bar.warning { background: linear-gradient(135deg, var(--pastel-orange), #FFB87D); }
-    .top-bar.danger { background: linear-gradient(135deg, var(--pastel-red), #FF7675); }
 
-    .top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .app-title { font-size: 1.05rem; font-weight: 700; display: flex; align-items: center; gap: 6px; }
-    .offline-badge { font-size: 0.7rem; background: rgba(255,255,255,0.25); padding: 3px 8px; border-radius: 12px; font-weight: 600; }
-
-    .balance-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: rgba(255,255,255,0.15); padding: 10px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2); }
-    .bal-box small { display: block; font-size: 0.72rem; opacity: 0.9; text-transform: uppercase; letter-spacing: 0.4px; }
-    .bal-box strong { font-size: 1.25rem; font-weight: 800; display: block; margin-top: 2px; }
-    .bal-box span { font-size: 0.78rem; opacity: 0.9; }
-
-    .progress-wrap { background: rgba(255,255,255,0.25); height: 6px; border-radius: 99px; margin-top: 10px; overflow: hidden; }
-    .progress-bar { height: 100%; background: #fff; width: 0%; transition: width 0.3s ease; }
-
-    .tabs {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
-      background: var(--card); border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      padding: 6px 0; box-shadow: 0 -2px 10px rgba(0,0,0,0.03);
+    body {
+      background: linear-gradient(180deg, var(--red-soft) 0%, var(--orange-soft) 45%, var(--blue-soft) 100%);
+      min-height: 100vh;
+      color: var(--text-main);
+      padding-bottom: 88px;
     }
-    .tab-btn {
-      background: none; border: none; color: var(--muted);
-      display: flex; flex-direction: column; align-items: center; gap: 3px;
-      font-size: 0.72rem; font-weight: 600; padding: 6px 2px; cursor: pointer;
+
+    header {
+      background: linear-gradient(135deg, var(--red-pastel), var(--orange-pastel), var(--blue-pastel));
+      color: #1E293B;
+      padding: 18px 16px 22px;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: var(--shadow);
     }
-    .tab-btn.active { color: var(--pastel-red); }
-    .tab-icon { font-size: 1.2rem; }
 
-    .container { padding: 16px; max-width: 540px; margin: 0 auto; }
-    .section { display: none; }
-    .section.active { display: block; animation: fadeIn 0.2s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
 
-    .card { background: var(--card); border-radius: 16px; padding: 16px; margin-bottom: 14px; box-shadow: 0 4px 14px rgba(0,0,0,0.02); border: 1px solid var(--border); }
-    .card h2 { font-size: 1.05rem; margin-bottom: 12px; color: var(--pastel-blue); display: flex; align-items: center; gap: 6px; }
+    .app-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
 
-    label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    .status-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--text-main);
+    }
+
+    .budget-summary {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .summary-box {
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .summary-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .summary-val {
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .val-budget { color: var(--blue-dark); }
+    .val-spent { color: var(--red-dark); }
+    .val-left { color: var(--orange-dark); }
+
+    main {
+      padding: 14px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
     input, select {
-      width: 100%; padding: 11px 12px; border: 1.5px solid var(--border);
-      border-radius: 10px; font-size: 1rem; margin-bottom: 12px; outline: none; background: #fff;
-      color: var(--text);
+      flex: 1;
+      min-width: 110px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-soft);
+      font-size: 0.95rem;
+      background: #F8FAFC;
+      color: var(--text-main);
     }
-    input:focus, select:focus { border-color: var(--pastel-blue); }
 
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .row-3 { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 8px; }
-
-    .btn {
-      width: 100%; padding: 12px; border: none; border-radius: 10px;
-      font-size: 0.95rem; font-weight: 700; cursor: pointer; transition: transform 0.1s;
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--blue-pastel);
+      background: #FFFFFF;
     }
-    .btn:active { transform: scale(0.98); }
-    .btn-primary { background: var(--pastel-red); color: #fff; }
-    .btn-accent { background: var(--pastel-blue); color: #fff; }
-    .btn-orange { background: var(--pastel-orange); color: #fff; }
-    .btn-danger { background: #FFEAEA; color: var(--danger-pastel); }
-    .btn-sm { padding: 7px 11px; font-size: 0.82rem; width: auto; }
 
-    .item-list { list-style: none; }
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .btn-red {
+      background: var(--red-pastel);
+      color: #4A1512;
+    }
+
+    .btn-orange {
+      background: var(--orange-pastel);
+      color: #4A280A;
+    }
+
+    .btn-blue {
+      background: var(--blue-pastel);
+      color: #0F2942;
+    }
+
+    .btn-ghost {
+      background: #EDF2F7;
+      color: var(--text-main);
+    }
+
+    .btn-sm {
+      padding: 7px 10px;
+      font-size: 0.8rem;
+      border-radius: 10px;
+    }
+
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
     .item-row {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 11px 0; border-bottom: 1px solid var(--border); gap: 8px;
-    }
-    .item-row:last-child { border-bottom: none; }
-    .item-info { flex: 1; }
-    .item-name { font-weight: 600; font-size: 0.95rem; }
-    .item-name.done { text-decoration: line-through; color: var(--muted); opacity: 0.6; }
-    .item-meta { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
-    .item-price { font-weight: 700; color: var(--pastel-blue); font-size: 0.98rem; text-align: right; }
-
-    .chip-list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .chip {
-      background: #EBF5FE; color: var(--pastel-blue); border: none;
-      padding: 6px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 14px;
+      background: #F8FAFC;
+      border-left: 5px solid var(--blue-pastel);
     }
 
-    .empty-state { text-align: center; color: var(--muted); padding: 24px 10px; font-size: 0.9rem; }
-    .history-card { border-left: 4px solid var(--pastel-red); }
-    .history-header { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 6px; }
-    .history-items { font-size: 0.83rem; color: var(--muted); line-height: 1.4; }
+    .item-row.urgent {
+      border-left-color: var(--red-pastel);
+      background: #FFF8F7;
+    }
+
+    .item-row.in-cart {
+      border-left-color: var(--orange-pastel);
+      background: #FFFBF5;
+    }
+
+    .item-info {
+      flex: 1;
+    }
+
+    .item-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .item-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .item-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 12px;
+      background: #EDF2F7;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue-pastel), var(--orange-pastel), var(--red-pastel));
+      transition: width 0.25s ease;
+    }
+
+    .history-card {
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--blue-soft);
+      margin-bottom: 10px;
+    }
+
+    .history-top {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      padding: 18px 8px;
+    }
+
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #FFFFFF;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px 10px;
+      box-shadow: 0 -4px 16px rgba(45, 55, 72, 0.08);
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+      z-index: 20;
+    }
+
+    .nav-btn {
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 4px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      border-radius: 12px;
+    }
+
+    .nav-btn.active {
+      background: var(--red-soft);
+      color: var(--red-dark);
+      font-weight: 800;
+    }
+
+    .nav-btn:nth-child(2).active {
+      background: var(--orange-soft);
+      color: var(--orange-dark);
+    }
+
+    .nav-btn:nth-child(3).active {
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+    }
+
+    .nav-btn:nth-child(4).active {
+      background: var(--red-soft);
+      color: var(--red-dark);
+    }
   </style>
 </head>
 <body>
+  <header>
+    <div class="header-top">
+      <div class="app-title">Mi Mercado Smart</div>
+      <span id="connStatus" class="status-pill">Verificando...</span>
+    </div>
 
-  <header class="top-bar" id="topBar">
-    <div class="top-row">
-      <div class="app-title">🛒 Mi Mercado Smart</div>
-      <div class="offline-badge" id="netStatus">Sin Internet</div>
-    </div>
-    <div class="balance-grid">
-      <div class="bal-box">
-        <small>Te queda disponible</small>
-        <strong id="dispRemaining">0.00</strong>
-        <span id="dispRemainingAlt"></span>
+    <div class="budget-summary">
+      <div class="summary-box">
+        <div class="summary-label">Presupuesto</div>
+        <div id="sumBudget" class="summary-val val-budget">$0.00</div>
       </div>
-      <div class="bal-box">
-        <small>Llevas gastado</small>
-        <strong id="dispSpent">0.00</strong>
-        <span id="dispSpentAlt"></span>
+      <div class="summary-box">
+        <div class="summary-label">En carrito</div>
+        <div id="sumSpent" class="summary-val val-spent">$0.00</div>
+      </div>
+      <div class="summary-box">
+        <div class="summary-label">Disponible</div>
+        <div id="sumLeft" class="summary-val val-left">$0.00</div>
       </div>
     </div>
+
     <div class="progress-wrap">
-      <div class="progress-bar" id="progressBar"></div>
+      <div id="budgetBar" class="progress-bar"></div>
     </div>
   </header>
 
-  <main class="container">
-
-    <section id="sec-budget" class="section active">
+  <main>
+    <!-- SECCIÓN 1: PRESUPUESTO Y LISTA -->
+    <section id="sec-list" class="section active">
       <div class="card">
-        <h2>💰 Configurar Presupuesto</h2>
-        <div class="row-2">
-          <div>
-            <label>Moneda principal</label>
-            <select id="currencySelect">
-              <option value="Bs.">Bolívares (Bs.)</option>
-              <option value="$">Dólares ($)</option>
-            </select>
-          </div>
-          <div>
-            <label>Tasa del día (opcional)</label>
-            <input type="number" id="rateInput" step="0.01" placeholder="Ej: 45.50" />
-          </div>
+        <div class="card-title">
+          <span>Presupuesto de compra</span>
         </div>
-        <label>¿Cuánto dinero tienes disponible en tu cuenta?</label>
-        <input type="number" id="budgetInput" step="0.01" placeholder="Ej: 2500.00" />
-        <button class="btn btn-primary" onclick="saveBudget()">Guardar Presupuesto</button>
+        <div class="row">
+          <input id="budgetInput" type="number" step="0.01" min="0" placeholder="Ej. 100.00" />
+          <button class="btn-blue" onclick="saveBudget()">Guardar</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Agregar a la lista</span>
+        </div>
+        <div class="row">
+          <input id="planName" type="text" placeholder="Producto (ej. Arroz)" />
+          <input id="planQty" type="number" step="1" min="1" value="1" placeholder="Cant." style="max-width: 85px;" />
+        </div>
+        <div class="row">
+          <input id="planPrice" type="number" step="0.01" min="0" placeholder="Precio est. (opcional)" />
+          <select id="planPriority">
+            <option value="normal">Normal</option>
+            <option value="urgent">Prioritario</option>
+          </select>
+          <button class="btn-red" onclick="addPlanItem()">+ Agregar</button>
+        </div>
       </div>
 
       <div class="card">
-        <h2>⚡ Acciones Rápidas</h2>
-        <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 12px;">
-          Prepara tu lista antes de salir o ve directo al carrito para ir anotando precios.
-        </p>
-        <div class="row-2">
-          <button class="btn btn-accent" onclick="switchTab('sec-list')">Ir a Mi Lista</button>
-          <button class="btn btn-orange" onclick="switchTab('sec-cart')">Ir al Carrito</button>
+        <div class="card-title">
+          <span>Mi lista</span>
+          <button class="btn-ghost btn-sm" onclick="clearPlan()">Limpiar</button>
         </div>
-      </div>
-    </section>
-
-    <section id="sec-list" class="section">
-      <div class="card">
-        <h2>📝 Lista de lo que necesito</h2>
-        <div class="row-3">
-          <input type="text" id="planName" placeholder="Ej: Harina PAN" />
-          <input type="number" id="planQty" value="1" min="1" step="0.1" placeholder="Cant." />
-          <button class="btn btn-primary" onclick="addPlanItem()">+</button>
-        </div>
-        <ul class="item-list" id="planList"></ul>
-        <div id="planEmpty" class="empty-state">Tu lista está vacía. Agrega lo que vas a comprar.</div>
+        <div id="planList" class="item-list"></div>
       </div>
     </section>
 
+    <!-- SECCIÓN 2: CARRITO / CALCULADORA -->
     <section id="sec-cart" class="section">
       <div class="card">
-        <h2>🛍️ Agregar Producto al Carrito</h2>
-
-        <div id="quickChipsWrap" style="display:none;">
-          <label>Toca un producto de tu lista para ponerle precio:</label>
-          <div class="chip-list" id="quickChips"></div>
+        <div class="card-title">
+          <span>Sumar directo al carrito</span>
         </div>
-
-        <label>Producto</label>
-        <input type="text" id="cartName" placeholder="Ej: Arroz 1kg" />
-
-        <div class="row-2">
-          <div>
-            <label>Precio Unitario (<span id="lblCurr">Bs.</span>)</label>
-            <input type="number" id="cartPrice" step="0.01" inputmode="decimal" placeholder="0.00" />
-          </div>
-          <div>
-            <label>Cantidad</label>
-            <input type="number" id="cartQty" value="1" step="0.1" inputmode="decimal" />
-          </div>
+        <div class="row">
+          <input id="cartName" type="text" placeholder="Producto" />
+          <input id="cartQty" type="number" step="1" min="1" value="1" style="max-width: 85px;" />
         </div>
-        <button class="btn btn-accent" onclick="addToCart()">+ Sumar al Carrito</button>
+        <div class="row">
+          <input id="cartPrice" type="number" step="0.01" min="0" placeholder="Precio unitario" />
+          <button class="btn-orange" onclick="addDirectCart()">Sumar</button>
+        </div>
       </div>
 
       <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <h2 style="margin:0;">Productos en el Carrito (<span id="cartCount">0</span>)</h2>
-          <button class="btn btn-danger btn-sm" onclick="clearCart()">Vaciar</button>
+        <div class="card-title">
+          <span>Productos en carrito</span>
+          <button class="btn-blue btn-sm" onclick="finishPurchase()">Guardar compra</button>
         </div>
-        <ul class="item-list" id="cartList"></ul>
-        <div id="cartEmpty" class="empty-state">Aún no has metido nada al carrito.</div>
-
-        <div id="finishWrap" style="margin-top:16px; display:none;">
-          <label>Nombre del comercio / mercado (opcional)</label>
-          <input type="text" id="storeName" placeholder="Ej: Supermercado Central" />
-          <button class="btn btn-primary" onclick="finishPurchase()">✅ Finalizar y Guardar en Historial</button>
-        </div>
+        <div id="cartList" class="item-list"></div>
       </div>
     </section>
 
+    <!-- SECCIÓN 3: HISTORIAL -->
     <section id="sec-history" class="section">
       <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <h2 style="margin:0;">📜 Historial de Compras</h2>
-          <button class="btn btn-danger btn-sm" onclick="clearHistory()">Borrar todo</button>
+        <div class="card-title">
+          <span>Historial de compras</span>
+          <button class="btn-ghost btn-sm" onclick="clearHistory()">Borrar todo</button>
         </div>
-        <div id="historyContainer"></div>
-        <div id="historyEmpty" class="empty-state">Aquí aparecerán tus compras finalizadas con fecha y precios.</div>
+        <div id="historyList"></div>
       </div>
     </section>
 
+    <!-- SECCIÓN 4: AJUSTES / RESPALDO -->
+    <section id="sec-settings" class="section">
+      <div class="card">
+        <div class="card-title">
+          <span>Respaldo y datos locales</span>
+        </div>
+        <p class="item-sub" style="margin-bottom: 12px;">
+          Todos tus datos se guardan automáticamente en tu teléfono sin necesidad de internet.
+        </p>
+        <div class="row">
+          <button class="btn-blue" onclick="exportData()">Exportar JSON</button>
+          <button class="btn-orange" onclick="resetAllData()">Reiniciar app</button>
+        </div>
+        <input id="exportBox" type="text" readonly placeholder="Aquí aparecerá tu respaldo al exportar" style="margin-top: 6px;" />
+      </div>
+    </section>
   </main>
 
-  <nav class="tabs">
-    <button class="tab-btn active" data-target="sec-budget" onclick="switchTab('sec-budget')">
-      <span class="tab-icon">💰</span>Presupuesto
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="switchTab('list', this)">
+      <span>Lista</span>
     </button>
-    <button class="tab-btn" data-target="sec-list" onclick="switchTab('sec-list')">
-      <span class="tab-icon">📝</span>Mi Lista
+    <button class="nav-btn" onclick="switchTab('cart', this)">
+      <span>Carrito</span>
     </button>
-    <button class="tab-btn" data-target="sec-cart" onclick="switchTab('sec-cart')">
-      <span class="tab-icon">🛒</span>Carrito
+    <button class="nav-btn" onclick="switchTab('history', this)">
+      <span>Historial</span>
     </button>
-    <button class="tab-btn" data-target="sec-history" onclick="switchTab('sec-history')">
-      <span class="tab-icon">📜</span>Historial
+    <button class="nav-btn" onclick="switchTab('settings', this)">
+      <span>Ajustes</span>
     </button>
   </nav>
 
   <script>
-    let state = JSON.parse(localStorage.getItem('mercadoSmart_v1')) || {
+    const STORAGE_KEY = 'mi_mercado_smart_v1';
+
+    let state = {
       budget: 0,
-      currency: 'Bs.',
-      rate: 0,
       plan: [],
       cart: [],
       history: []
     };
 
-    function persist() {
-      localStorage.setItem('mercadoSmart_v1', JSON.stringify(state));
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            budget: Number(parsed.budget) || 0,
+            plan: Array.isArray(parsed.plan) ? parsed.plan : [],
+            cart: Array.isArray(parsed.cart) ? parsed.cart : [],
+            history: Array.isArray(parsed.history) ? parsed.history : []
+          };
+        }
+      } catch (e) {
+        console.error('Error cargando datos:', e);
+      }
+      document.getElementById('budgetInput').value = state.budget > 0 ? state.budget : '';
       renderAll();
     }
 
-    function switchTab(id) {
-      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-      document.querySelector(`.tab-btn[data-target="${id}"]`).classList.add('active');
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    }
+
+    function fmtMoney(num) {
+      return '$' + (Number(num) || 0).toFixed(2);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function switchTab(tabName, btnEl) {
+      document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById('sec-' + tabName);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
     }
 
     function saveBudget() {
-      state.currency = document.getElementById('currencySelect').value;
-      state.rate = parseFloat(document.getElementById('rateInput').value) || 0;
-      state.budget = parseFloat(document.getElementById('budgetInput').value) || 0;
-      persist();
-      alert('Presupuesto actualizado');
+      const val = parseFloat(document.getElementById('budgetInput').value);
+      state.budget = isNaN(val) || val < 0 ? 0 : val;
+      saveState();
     }
 
     function addPlanItem() {
-      const name = document.getElementById('planName').value.trim();
-      const qty = parseFloat(document.getElementById('planQty').value) || 1;
-      if (!name) return;
-      state.plan.push({ id: Date.now(), name, qty, bought: false });
-      document.getElementById('planName').value = '';
-      document.getElementById('planQty').value = '1';
-      persist();
-    }
+      const nameEl = document.getElementById('planName');
+      const qtyEl = document.getElementById('planQty');
+      const priceEl = document.getElementById('planPrice');
+      const prioEl = document.getElementById('planPriority');
 
-    function togglePlanItem(id) {
-      const item = state.plan.find(i => i.id === id);
-      if (item) item.bought = !item.bought;
-      persist();
-    }
+      const name = nameEl.value.trim();
+      const qty = Math.max(1, parseInt(qtyEl.value, 10) || 1);
+      const price = Math.max(0, parseFloat(priceEl.value) || 0);
+      const priority = prioEl.value;
 
-    function removePlanItem(id) {
-      state.plan = state.plan.filter(i => i.id !== id);
-      persist();
-    }
-
-    function selectFromPlan(id) {
-      const item = state.plan.find(i => i.id === id);
-      if (!item) return;
-      document.getElementById('cartName').value = item.name;
-      document.getElementById('cartQty').value = item.qty;
-      document.getElementById('cartPrice').focus();
-    }
-
-    function addToCart() {
-      const name = document.getElementById('cartName').value.trim() || 'Producto';
-      const price = parseFloat(document.getElementById('cartPrice').value);
-      const qty = parseFloat(document.getElementById('cartQty').value) || 1;
-      if (isNaN(price) || price <= 0) {
-        alert('Escribe un precio válido');
+      if (!name) {
+        nameEl.focus();
         return;
       }
 
-      state.cart.unshift({ id: Date.now(), name, price, qty, subtotal: price * qty });
+      state.plan.push({
+        id: Date.now() + Math.random(),
+        name,
+        qty,
+        price,
+        priority
+      });
 
-      const match = state.plan.find(p => !p.bought && p.name.toLowerCase() === name.toLowerCase());
-      if (match) match.bought = true;
-
-      document.getElementById('cartName').value = '';
-      document.getElementById('cartPrice').value = '';
-      document.getElementById('cartQty').value = '1';
-      persist();
+      nameEl.value = '';
+      qtyEl.value = '1';
+      priceEl.value = '';
+      prioEl.value = 'normal';
+      saveState();
     }
 
-    function removeCartItem(id) {
-      state.cart = state.cart.filter(i => i.id !== id);
-      persist();
+    function movePlanToCart(id) {
+      const idx = state.plan.findIndex(item => item.id === id);
+      if (idx === -1) return;
+      const item = state.plan[idx];
+      state.cart.push({
+        id: Date.now() + Math.random(),
+        name: item.name,
+        qty: item.qty,
+        price: item.price
+      });
+      state.plan.splice(idx, 1);
+      saveState();
     }
 
-    function clearCart() {
-      if (state.cart.length === 0) return;
-      if (confirm('¿Vaciar todos los productos del carrito actual?')) {
-        state.cart = [];
-        persist();
+    function removePlanItem(id) {
+      state.plan = state.plan.filter(item => item.id !== id);
+      saveState();
+    }
+
+    function clearPlan() {
+      state.plan = [];
+      saveState();
+    }
+
+    function addDirectCart() {
+      const nameEl = document.getElementById('cartName');
+      const qtyEl = document.getElementById('cartQty');
+      const priceEl = document.getElementById('cartPrice');
+
+      const name = nameEl.value.trim();
+      const qty = Math.max(1, parseInt(qtyEl.value, 10) || 1);
+      const price = Math.max(0, parseFloat(priceEl.value) || 0);
+
+      if (!name) {
+        nameEl.focus();
+        return;
       }
+
+      state.cart.push({
+        id: Date.now() + Math.random(),
+        name,
+        qty,
+        price
+      });
+
+      nameEl.value = '';
+      qtyEl.value = '1';
+      priceEl.value = '';
+      saveState();
+    }
+
+    function changeCartQty(id, delta) {
+      const item = state.cart.find(i => i.id === id);
+      if (!item) return;
+      const nextQty = item.qty + delta;
+      if (nextQty <= 0) {
+        state.cart = state.cart.filter(i => i.id !== id);
+      } else {
+        item.qty = nextQty;
+      }
+      saveState();
     }
 
     function finishPurchase() {
       if (state.cart.length === 0) return;
-      const total = state.cart.reduce((acc, item) => acc + item.subtotal, 0);
-      const store = document.getElementById('storeName').value.trim() || 'Mercado';
+      const total = state.cart.reduce((acc, item) => acc + item.qty * item.price, 0);
       const now = new Date();
-      const dateStr = now.toLocaleDateString('es-VE', { day: '2-digit', month: '2-digit', year: 'numeric' }) +
-                      ' ' + now.toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit' });
-
       state.history.unshift({
         id: Date.now(),
-        date: dateStr,
-        store,
-        currency: state.currency,
-        rate: state.rate,
+        date: now.toLocaleDateString() + ' ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        itemsCount: state.cart.reduce((acc, item) => acc + item.qty, 0),
         total,
-        items: [...state.cart]
+        items: state.cart.map(i => `${i.name} (x${i.qty})`)
       });
-
-      state.budget = Math.max(0, state.budget - total);
       state.cart = [];
-      document.getElementById('storeName').value = '';
-      persist();
-      switchTab('sec-history');
-    }
-
-    function repeatListFromHistory(id) {
-      const entry = state.history.find(h => h.id === id);
-      if (!entry) return;
-      entry.items.forEach(it => {
-        state.plan.push({ id: Date.now() + Math.random(), name: it.name, qty: it.qty, bought: false });
-      });
-      persist();
-      switchTab('sec-list');
+      saveState();
     }
 
     function clearHistory() {
-      if (state.history.length === 0) return;
-      if (confirm('¿Borrar todo el historial de compras?')) {
-        state.history = [];
-        persist();
-      }
+      state.history = [];
+      saveState();
     }
 
-    function formatAlt(amount) {
-      if (!state.rate || state.rate <= 0) return '';
-      if (state.currency === 'Bs.') {
-        return `≈ $ ${(amount / state.rate).toFixed(2)}`;
-      } else {
-        return `≈ Bs. ${(amount * state.rate).toFixed(2)}`;
-      }
+    function exportData() {
+      document.getElementById('exportBox').value = JSON.stringify(state);
     }
 
-    function renderAll() {
-      document.getElementById('currencySelect').value = state.currency;
-      document.getElementById('rateInput').value = state.rate || '';
-      document.getElementById('budgetInput').value = state.budget || '';
-      document.getElementById('lblCurr').textContent = state.currency;
+    function resetAllData() {
+      state = { budget: 0, plan: [], cart: [], history: [] };
+      document.getElementById('budgetInput').value = '';
+      document.getElementById('exportBox').value = '';
+      saveState();
+    }
 
-      const spent = state.cart.reduce((sum, i) => sum + i.subtotal, 0);
-      const remaining = state.budget - spent;
+    function renderSummary() {
+      const spent = state.cart.reduce((acc, item) => acc + item.qty * item.price, 0);
+      const left = state.budget - spent;
+      const pct = state.budget > 0 ? Math.min(100, Math.max(0, (spent / state.budget) * 100)) : 0;
 
-      document.getElementById('dispRemaining').textContent = `${state.currency} ${remaining.toFixed(2)}`;
-      document.getElementById('dispRemainingAlt').textContent = formatAlt(remaining);
-      document.getElementById('dispSpent').textContent = `${state.currency} ${spent.toFixed(2)}`;
-      document.getElementById('dispSpentAlt').textContent = formatAlt(spent);
+      document.getElementById('sumBudget').textContent = fmtMoney(state.budget);
+      document.getElementById('sumSpent').textContent = fmtMoney(spent);
+      document.getElementById('sumLeft').textContent = fmtMoney(left);
+      document.getElementById('budgetBar').style.width = pct + '%';
+    }
 
-      const topBar = document.getElementById('topBar');
-      const progressBar = document.getElementById('progressBar');
-      topBar.classList.remove('warning', 'danger');
-
-      if (state.budget > 0) {
-        const pct = Math.min(100, (spent / state.budget) * 100);
-        progressBar.style.width = `${pct}%`;
-        if (remaining < 0) topBar.classList.add('danger');
-        else if (pct >= 80) topBar.classList.add('warning');
-      } else {
-        progressBar.style.width = '0%';
+    function renderPlan() {
+      const box = document.getElementById('planList');
+      if (state.plan.length === 0) {
+        box.innerHTML = '<div class="empty-msg">Tu lista está vacía. Agrega productos arriba.</div>';
+        return;
       }
 
-      const planList = document.getElementById('planList');
-      planList.innerHTML = '';
-      document.getElementById('planEmpty').style.display = state.plan.length ? 'none' : 'block';
-      state.plan.forEach(item => {
-        const li = document.createElement('li');
-        li.className = 'item-row';
-        li.innerHTML = `
-          <div class="item-info" onclick="togglePlanItem(${item.id})" style="cursor:pointer;">
-            <div class="item-name ${item.bought ? 'done' : ''}">${item.bought ? '✅' : '⬜'} ${item.name}</div>
-            <div class="item-meta">Cantidad: ${item.qty}</div>
-          </div>
-          <button class="btn btn-danger btn-sm" onclick="removePlanItem(${item.id})">✕</button>
-        `;
-        planList.appendChild(li);
-      });
-
-      const pending = state.plan.filter(i => !i.bought);
-      const chipsWrap = document.getElementById('quickChipsWrap');
-      const chipsDiv = document.getElementById('quickChips');
-      chipsDiv.innerHTML = '';
-      if (pending.length > 0) {
-        chipsWrap.style.display = 'block';
-        pending.forEach(p => {
-          const b = document.createElement('button');
-          b.className = 'chip';
-          b.textContent = `+ ${p.name} (${p.qty})`;
-          b.onclick = () => selectFromPlan(p.id);
-          chipsDiv.appendChild(b);
-        });
-      } else {
-        chipsWrap.style.display = 'none';
-      }
-
-      const cartList = document.getElementById('cartList');
-      cartList.innerHTML = '';
-      document.getElementById('cartCount').textContent = state.cart.length;
-      document.getElementById('cartEmpty').style.display = state.cart.length ? 'none' : 'block';
-      document.getElementById('finishWrap').style.display = state.cart.length ? 'block' : 'none';
-
-      state.cart.forEach(item => {
-        const li = document.createElement('li');
-        li.className = 'item-row';
-        li.innerHTML = `
+      box.innerHTML = state.plan.map(item => `
+        <div class="item-row ${item.priority === 'urgent' ? 'urgent' : ''}">
           <div class="item-info">
-            <div class="item-name">${item.name}</div>
-            <div class="item-meta">${item.qty} × ${state.currency} ${item.price.toFixed(2)}</div>
+            <div class="item-name">${escapeHtml(item.name)} ${item.priority === 'urgent' ? '• Prioritario' : ''}</div>
+            <div class="item-sub">Cant: ${item.qty} • Est: ${fmtMoney(item.price)} c/u • Subtotal: ${fmtMoney(item.qty * item.price)}</div>
           </div>
-          <div class="item-price">${state.currency} ${item.subtotal.toFixed(2)}</div>
-          <button class="btn btn-danger btn-sm" onclick="removeCartItem(${item.id})">✕</button>
-        `;
-        cartList.app
+          <div class="item-actions">
+            <button class="btn-orange btn-sm" onclick="movePlanToCart(${item.id})">Al carrito</button>
+            <button class="btn-ghost btn-sm" onclick="removePlanItem(${item.id})">X</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderCart() {
+      const box = document.getElementById('cartList');
+      if (state.cart.length === 0) {
+        box.innerHTML = '<div class="empty-msg">El carrito está vacío.</div>';
+        return;
+      }
+
+      box.innerHTML = state.cart.map(item => `
+        <div class="item-row in-cart">
+          <div class="item-info">
+            <div class="item-name">${escapeHtml(item.name)}</div>
+            <div class="item-sub">${fmtMoney(item.price)} c/u • Total: ${fmtMoney(item.qty * item.price)}</div>
+          </div>
+          <div class="item-actions">
+            <button class="btn-ghost btn-sm" onclick="changeCartQty(${item.id}, -1)">-</button>
+            <strong>${item.qty}</strong>
+            <button class="btn-blue btn-sm" onclick="changeCartQty(${item.id}, 1)">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderHistory() {
+      const box = document.getElementById('historyList');
+      if (state.history.length === 0) {
+        box.innerHTML = '<div class="empty-msg">Aún no has guardado compras.</div>';
+        return;
+      }
+
+      box.innerHTML = state.history.map(h => `
+        <div class="history-card">
+          <div class="history-top">
+            <span>${escapeHtml(h.date)}</span>
+            <span>${fmtMoney(h.total)}</span>
+          </div>
+          <div class="item-sub">${h.itemsCount} unidades • ${escapeHtml((h.items || []
