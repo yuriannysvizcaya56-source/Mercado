@@ -19,7 +19,6 @@
       --blue-pastel: #8ECAE6;
       --blue-soft: #E3F4FC;
       --blue-dark: #2B6CB0;
-      --bg-app: #F8FAFC;
       --card-bg: #FFFFFF;
       --text-main: #2D3748;
       --text-muted: #718096;
@@ -61,7 +60,6 @@
     .app-title {
       font-size: 1.3rem;
       font-weight: 800;
-      letter-spacing: -0.3px;
     }
 
     .status-pill {
@@ -69,7 +67,7 @@
       font-weight: 700;
       padding: 5px 10px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
       color: var(--text-main);
     }
 
@@ -81,7 +79,7 @@
     }
 
     .summary-box {
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       border-radius: 14px;
       padding: 10px;
       text-align: center;
@@ -123,7 +121,6 @@
       padding: 16px;
       margin-bottom: 14px;
       box-shadow: var(--shadow);
-      border: 1px solid rgba(255, 255, 255, 0.9);
     }
 
     .card-title {
@@ -166,38 +163,17 @@
       font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.15s ease;
     }
 
     button:active {
       transform: scale(0.97);
     }
 
-    .btn-red {
-      background: var(--red-pastel);
-      color: #4A1512;
-    }
-
-    .btn-orange {
-      background: var(--orange-pastel);
-      color: #4A280A;
-    }
-
-    .btn-blue {
-      background: var(--blue-pastel);
-      color: #0F2942;
-    }
-
-    .btn-ghost {
-      background: #EDF2F7;
-      color: var(--text-main);
-    }
-
-    .btn-sm {
-      padding: 7px 10px;
-      font-size: 0.8rem;
-      border-radius: 10px;
-    }
+    .btn-red { background: var(--red-pastel); color: #4A1512; }
+    .btn-orange { background: var(--orange-pastel); color: #4A280A; }
+    .btn-blue { background: var(--blue-pastel); color: #0F2942; }
+    .btn-ghost { background: #EDF2F7; color: var(--text-main); }
+    .btn-sm { padding: 7px 10px; font-size: 0.8rem; border-radius: 10px; }
 
     .item-list {
       display: flex;
@@ -226,26 +202,10 @@
       background: #FFFBF5;
     }
 
-    .item-info {
-      flex: 1;
-    }
-
-    .item-name {
-      font-weight: 700;
-      font-size: 0.95rem;
-    }
-
-    .item-sub {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .item-actions {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
+    .item-info { flex: 1; }
+    .item-name { font-weight: 700; font-size: 0.95rem; }
+    .item-sub { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+    .item-actions { display: flex; gap: 6px; align-items: center; }
 
     .progress-wrap {
       width: 100%;
@@ -311,26 +271,10 @@
       border-radius: 12px;
     }
 
-    .nav-btn.active {
-      background: var(--red-soft);
-      color: var(--red-dark);
-      font-weight: 800;
-    }
-
-    .nav-btn:nth-child(2).active {
-      background: var(--orange-soft);
-      color: var(--orange-dark);
-    }
-
-    .nav-btn:nth-child(3).active {
-      background: var(--blue-soft);
-      color: var(--blue-dark);
-    }
-
-    .nav-btn:nth-child(4).active {
-      background: var(--red-soft);
-      color: var(--red-dark);
-    }
+    .nav-btn.active:nth-child(1) { background: var(--red-soft); color: var(--red-dark); font-weight: 800; }
+    .nav-btn.active:nth-child(2) { background: var(--orange-soft); color: var(--orange-dark); font-weight: 800; }
+    .nav-btn.active:nth-child(3) { background: var(--blue-soft); color: var(--blue-dark); font-weight: 800; }
+    .nav-btn.active:nth-child(4) { background: var(--red-soft); color: var(--red-dark); font-weight: 800; }
   </style>
 </head>
 <body>
@@ -361,22 +305,17 @@
   </header>
 
   <main>
-    <!-- SECCIÓN 1: PRESUPUESTO Y LISTA -->
     <section id="sec-list" class="section active">
       <div class="card">
-        <div class="card-title">
-          <span>Presupuesto de compra</span>
-        </div>
+        <div class="card-title"><span>Presupuesto de compra</span></div>
         <div class="row">
           <input id="budgetInput" type="number" step="0.01" min="0" placeholder="Ej. 100.00" />
-          <button class="btn-blue" onclick="saveBudget()">Guardar</button>
+          <button id="btnSaveBudget" type="button" class="btn-blue">Guardar</button>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-title">
-          <span>Agregar a la lista</span>
-        </div>
+        <div class="card-title"><span>Agregar a la lista</span></div>
         <div class="row">
           <input id="planName" type="text" placeholder="Producto (ej. Arroz)" />
           <input id="planQty" type="number" step="1" min="1" value="1" placeholder="Cant." style="max-width: 85px;" />
@@ -387,67 +326,60 @@
             <option value="normal">Normal</option>
             <option value="urgent">Prioritario</option>
           </select>
-          <button class="btn-red" onclick="addPlanItem()">+ Agregar</button>
+          <button id="btnAddPlan" type="button" class="btn-red">+ Agregar</button>
         </div>
       </div>
 
       <div class="card">
         <div class="card-title">
           <span>Mi lista</span>
-          <button class="btn-ghost btn-sm" onclick="clearPlan()">Limpiar</button>
+          <button id="btnClearPlan" type="button" class="btn-ghost btn-sm">Limpiar</button>
         </div>
         <div id="planList" class="item-list"></div>
       </div>
     </section>
 
-    <!-- SECCIÓN 2: CARRITO / CALCULADORA -->
     <section id="sec-cart" class="section">
       <div class="card">
-        <div class="card-title">
-          <span>Sumar directo al carrito</span>
-        </div>
+        <div class="card-title"><span>Sumar directo al carrito</span></div>
         <div class="row">
           <input id="cartName" type="text" placeholder="Producto" />
           <input id="cartQty" type="number" step="1" min="1" value="1" style="max-width: 85px;" />
         </div>
         <div class="row">
           <input id="cartPrice" type="number" step="0.01" min="0" placeholder="Precio unitario" />
-          <button class="btn-orange" onclick="addDirectCart()">Sumar</button>
+          <button id="btnAddCart" type="button" class="btn-orange">Sumar</button>
         </div>
       </div>
 
       <div class="card">
         <div class="card-title">
           <span>Productos en carrito</span>
-          <button class="btn-blue btn-sm" onclick="finishPurchase()">Guardar compra</button>
+          <button id="btnFinishPurchase" type="button" class="btn-blue btn-sm">Guardar compra</button>
         </div>
         <div id="cartList" class="item-list"></div>
       </div>
     </section>
 
-    <!-- SECCIÓN 3: HISTORIAL -->
     <section id="sec-history" class="section">
       <div class="card">
         <div class="card-title">
           <span>Historial de compras</span>
-          <button class="btn-ghost btn-sm" onclick="clearHistory()">Borrar todo</button>
+          <button id="btnClearHistory" type="button" class="btn-ghost btn-sm">Borrar todo</button>
         </div>
         <div id="historyList"></div>
       </div>
     </section>
 
-    <!-- SECCIÓN 4: AJUSTES / RESPALDO -->
     <section id="sec-settings" class="section">
       <div class="card">
-        <div class="card-title">
-          <span>Respaldo y datos locales</span>
-        </div>
+        <div class="card-title"><span>Respaldo y datos locales</span></div>
         <p class="item-sub" style="margin-bottom: 12px;">
           Todos tus datos se guardan automáticamente en tu teléfono sin necesidad de internet.
         </p>
         <div class="row">
-          <button class="btn-blue" onclick="exportData()">Exportar JSON</button>
-          <button class="btn-orange" onclick="resetAllData()">Reiniciar app</button>
+          <button id="btnExport" type="button" class="btn-blue">Exportar JSON</button>
+          <button id="btnReset" type="button" class="btn-orange">Reiniciar app</button>
         </div>
         <input id="exportBox" type="text" readonly placeholder="Aquí aparecerá tu respaldo al exportar" style="margin-top: 6px;" />
       </div>
@@ -455,308 +387,336 @@
   </main>
 
   <nav class="bottom-nav">
-    <button class="nav-btn active" onclick="switchTab('list', this)">
-      <span>Lista</span>
-    </button>
-    <button class="nav-btn" onclick="switchTab('cart', this)">
-      <span>Carrito</span>
-    </button>
-    <button class="nav-btn" onclick="switchTab('history', this)">
-      <span>Historial</span>
-    </button>
-    <button class="nav-btn" onclick="switchTab('settings', this)">
-      <span>Ajustes</span>
-    </button>
+    <button type="button" class="nav-btn active" data-tab="list"><span>Lista</span></button>
+    <button type="button" class="nav-btn" data-tab="cart"><span>Carrito</span></button>
+    <button type="button" class="nav-btn" data-tab="history"><span>Historial</span></button>
+    <button type="button" class="nav-btn" data-tab="settings"><span>Ajustes</span></button>
   </nav>
 
   <script>
-    const STORAGE_KEY = 'mi_mercado_smart_v1';
+    (function () {
+      const STORAGE_KEY = 'mi_mercado_smart_v1';
+      let state = { budget: 0, plan: [], cart: [], history: [] };
 
-    let state = {
-      budget: 0,
-      plan: [],
-      cart: [],
-      history: []
-    };
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {}
+        renderAll();
+      }
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          state = {
-            budget: Number(parsed.budget) || 0,
-            plan: Array.isArray(parsed.plan) ? parsed.plan : [],
-            cart: Array.isArray(parsed.cart) ? parsed.cart : [],
-            history: Array.isArray(parsed.history) ? parsed.history : []
-          };
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            state = {
+              budget: Number(parsed.budget) || 0,
+              plan: Array.isArray(parsed.plan) ? parsed.plan : [],
+              cart: Array.isArray(parsed.cart) ? parsed.cart : [],
+              history: Array.isArray(parsed.history) ? parsed.history : []
+            };
+          }
+        } catch (err) {}
+        const budgetEl = document.getElementById('budgetInput');
+        if (budgetEl) budgetEl.value = state.budget > 0 ? state.budget : '';
+        renderAll();
+      }
+
+      function fmtMoney(num) {
+        return '$' + (Number(num) || 0).toFixed(2);
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function switchTab(tabName) {
+        document.querySelectorAll('.section').forEach(function (sec) {
+          sec.classList.remove('active');
+        });
+        const target = document.getElementById('sec-' + tabName);
+        if (target) target.classList.add('active');
+
+        document.querySelectorAll('.nav-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
+        });
+      }
+
+      function saveBudget() {
+        const input = document.getElementById('budgetInput');
+        const val = parseFloat(input.value);
+        state.budget = isNaN(val) || val < 0 ? 0 : val;
+        saveState();
+      }
+
+      function addPlanItem() {
+        const nameEl = document.getElementById('planName');
+        const qtyEl = document.getElementById('planQty');
+        const priceEl = document.getElementById('planPrice');
+        const prioEl = document.getElementById('planPriority');
+
+        const name = nameEl.value.trim();
+        const qty = Math.max(1, parseInt(qtyEl.value, 10) || 1);
+        const price = Math.max(0, parseFloat(priceEl.value) || 0);
+        const priority = prioEl.value;
+
+        if (!name) {
+          nameEl.focus();
+          return;
         }
-      } catch (e) {
-        console.error('Error cargando datos:', e);
-      }
-      document.getElementById('budgetInput').value = state.budget > 0 ? state.budget : '';
-      renderAll();
-    }
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      renderAll();
-    }
+        state.plan.push({
+          id: String(Date.now()) + '_' + Math.random().toString(36).slice(2, 7),
+          name: name,
+          qty: qty,
+          price: price,
+          priority: priority
+        });
 
-    function fmtMoney(num) {
-      return '$' + (Number(num) || 0).toFixed(2);
-    }
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function switchTab(tabName, btnEl) {
-      document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
-      const target = document.getElementById('sec-' + tabName);
-      if (target) target.classList.add('active');
-
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      if (btnEl) btnEl.classList.add('active');
-    }
-
-    function saveBudget() {
-      const val = parseFloat(document.getElementById('budgetInput').value);
-      state.budget = isNaN(val) || val < 0 ? 0 : val;
-      saveState();
-    }
-
-    function addPlanItem() {
-      const nameEl = document.getElementById('planName');
-      const qtyEl = document.getElementById('planQty');
-      const priceEl = document.getElementById('planPrice');
-      const prioEl = document.getElementById('planPriority');
-
-      const name = nameEl.value.trim();
-      const qty = Math.max(1, parseInt(qtyEl.value, 10) || 1);
-      const price = Math.max(0, parseFloat(priceEl.value) || 0);
-      const priority = prioEl.value;
-
-      if (!name) {
-        nameEl.focus();
-        return;
+        nameEl.value = '';
+        qtyEl.value = '1';
+        priceEl.value = '';
+        prioEl.value = 'normal';
+        saveState();
       }
 
-      state.plan.push({
-        id: Date.now() + Math.random(),
-        name,
-        qty,
-        price,
-        priority
-      });
-
-      nameEl.value = '';
-      qtyEl.value = '1';
-      priceEl.value = '';
-      prioEl.value = 'normal';
-      saveState();
-    }
-
-    function movePlanToCart(id) {
-      const idx = state.plan.findIndex(item => item.id === id);
-      if (idx === -1) return;
-      const item = state.plan[idx];
-      state.cart.push({
-        id: Date.now() + Math.random(),
-        name: item.name,
-        qty: item.qty,
-        price: item.price
-      });
-      state.plan.splice(idx, 1);
-      saveState();
-    }
-
-    function removePlanItem(id) {
-      state.plan = state.plan.filter(item => item.id !== id);
-      saveState();
-    }
-
-    function clearPlan() {
-      state.plan = [];
-      saveState();
-    }
-
-    function addDirectCart() {
-      const nameEl = document.getElementById('cartName');
-      const qtyEl = document.getElementById('cartQty');
-      const priceEl = document.getElementById('cartPrice');
-
-      const name = nameEl.value.trim();
-      const qty = Math.max(1, parseInt(qtyEl.value, 10) || 1);
-      const price = Math.max(0, parseFloat(priceEl.value) || 0);
-
-      if (!name) {
-        nameEl.focus();
-        return;
+      function movePlanToCart(id) {
+        const idx = state.plan.findIndex(function (item) { return String(item.id) === String(id); });
+        if (idx === -1) return;
+        const item = state.plan[idx];
+        state.cart.push({
+          id: String(Date.now()) + '_' + Math.random().toString(36).slice(2, 7),
+          name: item.name,
+          qty: item.qty,
+          price: item.price
+        });
+        state.plan.splice(idx, 1);
+        saveState();
       }
 
-      state.cart.push({
-        id: Date.now() + Math.random(),
-        name,
-        qty,
-        price
-      });
-
-      nameEl.value = '';
-      qtyEl.value = '1';
-      priceEl.value = '';
-      saveState();
-    }
-
-    function changeCartQty(id, delta) {
-      const item = state.cart.find(i => i.id === id);
-      if (!item) return;
-      const nextQty = item.qty + delta;
-      if (nextQty <= 0) {
-        state.cart = state.cart.filter(i => i.id !== id);
-      } else {
-        item.qty = nextQty;
-      }
-      saveState();
-    }
-
-    function finishPurchase() {
-      if (state.cart.length === 0) return;
-      const total = state.cart.reduce((acc, item) => acc + item.qty * item.price, 0);
-      const now = new Date();
-      state.history.unshift({
-        id: Date.now(),
-        date: now.toLocaleDateString() + ' ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-        itemsCount: state.cart.reduce((acc, item) => acc + item.qty, 0),
-        total,
-        items: state.cart.map(i => `${i.name} (x${i.qty})`)
-      });
-      state.cart = [];
-      saveState();
-    }
-
-    function clearHistory() {
-      state.history = [];
-      saveState();
-    }
-
-    function exportData() {
-      document.getElementById('exportBox').value = JSON.stringify(state);
-    }
-
-    function resetAllData() {
-      state = { budget: 0, plan: [], cart: [], history: [] };
-      document.getElementById('budgetInput').value = '';
-      document.getElementById('exportBox').value = '';
-      saveState();
-    }
-
-    function renderSummary() {
-      const spent = state.cart.reduce((acc, item) => acc + item.qty * item.price, 0);
-      const left = state.budget - spent;
-      const pct = state.budget > 0 ? Math.min(100, Math.max(0, (spent / state.budget) * 100)) : 0;
-
-      document.getElementById('sumBudget').textContent = fmtMoney(state.budget);
-      document.getElementById('sumSpent').textContent = fmtMoney(spent);
-      document.getElementById('sumLeft').textContent = fmtMoney(left);
-      document.getElementById('budgetBar').style.width = pct + '%';
-    }
-
-    function renderPlan() {
-      const box = document.getElementById('planList');
-      if (state.plan.length === 0) {
-        box.innerHTML = '<div class="empty-msg">Tu lista está vacía. Agrega productos arriba.</div>';
-        return;
+      function removePlanItem(id) {
+        state.plan = state.plan.filter(function (item) { return String(item.id) !== String(id); });
+        saveState();
       }
 
-      box.innerHTML = state.plan.map(item => `
-        <div class="item-row ${item.priority === 'urgent' ? 'urgent' : ''}">
-          <div class="item-info">
-            <div class="item-name">${escapeHtml(item.name)} ${item.priority === 'urgent' ? '• Prioritario' : ''}</div>
-            <div class="item-sub">Cant: ${item.qty} • Est: ${fmtMoney(item.price)} c/u • Subtotal: ${fmtMoney(item.qty * item.price)}</div>
-          </div>
-          <div class="item-actions">
-            <button class="btn-orange btn-sm" onclick="movePlanToCart(${item.id})">Al carrito</button>
-            <button class="btn-ghost btn-sm" onclick="removePlanItem(${item.id})">X</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function renderCart() {
-      const box = document.getElementById('cartList');
-      if (state.cart.length === 0) {
-        box.innerHTML = '<div class="empty-msg">El carrito está vacío.</div>';
-        return;
+      function clearPlan() {
+        state.plan = [];
+        saveState();
       }
 
-      box.innerHTML = state.cart.map(item => `
-        <div class="item-row in-cart">
-          <div class="item-info">
-            <div class="item-name">${escapeHtml(item.name)}</div>
-            <div class="item-sub">${fmtMoney(item.price)} c/u • Total: ${fmtMoney(item.qty * item.price)}</div>
-          </div>
-          <div class="item-actions">
-            <button class="btn-ghost btn-sm" onclick="changeCartQty(${item.id}, -1)">-</button>
-            <strong>${item.qty}</strong>
-            <button class="btn-blue btn-sm" onclick="changeCartQty(${item.id}, 1)">+</button>
-          </div>
-        </div>
-      `).join('');
-    }
+      function addDirectCart() {
+        const nameEl = document.getElementById('cartName');
+        const qtyEl = document.getElementById('cartQty');
+        const priceEl = document.getElementById('cartPrice');
 
-    function renderHistory() {
-      const box = document.getElementById('historyList');
-      if (state.history.length === 0) {
-        box.innerHTML = '<div class="empty-msg">Aún no has guardado compras.</div>';
-        return;
+        const name = nameEl.value.trim();
+        const qty = Math.max(1, parseInt(qtyEl.value, 10) || 1);
+        const price = Math.max(0, parseFloat(priceEl.value) || 0);
+
+        if (!name) {
+          nameEl.focus();
+          return;
+        }
+
+        state.cart.push({
+          id: String(Date.now()) + '_' + Math.random().toString(36).slice(2, 7),
+          name: name,
+          qty: qty,
+          price: price
+        });
+
+        nameEl.value = '';
+        qtyEl.value = '1';
+        priceEl.value = '';
+        saveState();
       }
 
-      box.innerHTML = state.history.map(h => `
-        <div class="history-card">
-          <div class="history-top">
-            <span>${escapeHtml(h.date)}</span>
-            <span>${fmtMoney(h.total)}</span>
-          </div>
-          <div class="item-sub">${h.itemsCount} unidades • ${escapeHtml((h.items || []
- • ${escapeHtml((h.items || []).join(', '))}</div>
-        </div>
-      `).join('');
-    }
-
-    function renderAll() {
-      renderSummary();
-      renderPlan();
-      renderCart();
-      renderHistory();
-    }
-
-    function updateConnectionStatus() {
-      const el = document.getElementById('connStatus');
-      if (navigator.onLine) {
-        el.textContent = 'En línea';
-      } else {
-        el.textContent = 'Modo sin conexión';
+      function changeCartQty(id, delta) {
+        const item = state.cart.find(function (i) { return String(i.id) === String(id); });
+        if (!item) return;
+        const nextQty = item.qty + delta;
+        if (nextQty <= 0) {
+          state.cart = state.cart.filter(function (i) { return String(i.id) !== String(id); });
+        } else {
+          item.qty = nextQty;
+        }
+        saveState();
       }
-    }
 
-    window.addEventListener('online', updateConnectionStatus);
-    window.addEventListener('offline', updateConnectionStatus);
+      function finishPurchase() {
+        if (state.cart.length === 0) return;
+        const total = state.cart.reduce(function (acc, item) { return acc + item.qty * item.price; }, 0);
+        const now = new Date();
+        state.history.unshift({
+          id: String(Date.now()),
+          date: now.toLocaleDateString() + ' ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          itemsCount: state.cart.reduce(function (acc, item) { return acc + item.qty; }, 0),
+          total: total,
+          items: state.cart.map(function (i) { return i.name + ' (x' + i.qty + ')'; })
+        });
+        state.cart = [];
+        saveState();
+      }
 
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(err => {
-          console.log('SW no registrado:', err);
+      function clearHistory() {
+        state.history = [];
+        saveState();
+      }
+
+      function exportData() {
+        document.getElementById('exportBox').value = JSON.stringify(state);
+      }
+
+      function resetAllData() {
+        state = { budget: 0, plan: [], cart: [], history: [] };
+        document.getElementById('budgetInput').value = '';
+        document.getElementById('exportBox').value = '';
+        saveState();
+      }
+
+      function renderSummary() {
+        const spent = state.cart.reduce(function (acc, item) { return acc + item.qty * item.price; }, 0);
+        const left = state.budget - spent;
+        const pct = state.budget > 0 ? Math.min(100, Math.max(0, (spent / state.budget) * 100)) : 0;
+
+        document.getElementById('sumBudget').textContent = fmtMoney(state.budget);
+        document.getElementById('sumSpent').textContent = fmtMoney(spent);
+        document.getElementById('sumLeft').textContent = fmtMoney(left);
+        document.getElementById('budgetBar').style.width = pct + '%';
+      }
+
+      function renderPlan() {
+        const box = document.getElementById('planList');
+        if (state.plan.length === 0) {
+          box.innerHTML = '<div class="empty-msg">Tu lista está vacía. Agrega productos arriba.</div>';
+          return;
+        }
+
+        box.innerHTML = state.plan.map(function (item) {
+          return (
+            '<div class="item-row ' + (item.priority === 'urgent' ? 'urgent' : '') + '">' +
+              '<div class="item-info">' +
+                '<div class="item-name">' + escapeHtml(item.name) + (item.priority === 'urgent' ? ' • Prioritario' : '') + '</div>' +
+                '<div class="item-sub">Cant: ' + item.qty + ' • Est: ' + fmtMoney(item.price) + ' c/u • Subtotal: ' + fmtMoney(item.qty * item.price) + '</div>' +
+              '</div>' +
+              '<div class="item-actions">' +
+                '<button type="button" class="btn-orange btn-sm" data-action="to-cart" data-id="' + escapeHtml(item.id) + '">Al carrito</button>' +
+                '<button type="button" class="btn-ghost btn-sm" data-action="del-plan" data-id="' + escapeHtml(item.id) + '">X</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderCart() {
+        const box = document.getElementById('cartList');
+        if (state.cart.length === 0) {
+          box.innerHTML = '<div class="empty-msg">El carrito está vacío.</div>';
+          return;
+        }
+
+        box.innerHTML = state.cart.map(function (item) {
+          return (
+            '<div class="item-row in-cart">' +
+              '<div class="item-info">' +
+                '<div class="item-name">' + escapeHtml(item.name) + '</div>' +
+                '<div class="item-sub">' + fmtMoney(item.price) + ' c/u • Total: ' + fmtMoney(item.qty * item.price) + '</div>' +
+              '</div>' +
+              '<div class="item-actions">' +
+                '<button type="button" class="btn-ghost btn-sm" data-action="dec-cart" data-id="' + escapeHtml(item.id) + '">-</button>' +
+                '<strong>' + item.qty + '</strong>' +
+                '<button type="button" class="btn-blue btn-sm" data
+                            '<button type="button" class="btn-blue btn-sm" data-action="inc-cart" data-id="' + escapeHtml(item.id) + '">+</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderHistory() {
+        const box = document.getElementById('historyList');
+        if (state.history.length === 0) {
+          box.innerHTML = '<div class="empty-msg">Aún no has guardado compras.</div>';
+          return;
+        }
+
+        box.innerHTML = state.history.map(function (h) {
+          return (
+            '<div class="history-card">' +
+              '<div class="history-top">' +
+                '<span>' + escapeHtml(h.date) + '</span>' +
+                '<span>' + fmtMoney(h.total) + '</span>' +
+              '</div>' +
+              '<div class="item-sub">' + h.itemsCount + ' unidades • ' + escapeHtml((h.items || []).join(', ')) + '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderAll() {
+        renderSummary();
+        renderPlan();
+        renderCart();
+        renderHistory();
+      }
+
+      function updateConnectionStatus() {
+        const el = document.getElementById('connStatus');
+        if (el) {
+          el.textContent = navigator.onLine ? 'En línea' : 'Modo sin conexión';
+        }
+      }
+
+      document.getElementById('btnSaveBudget').addEventListener('click', saveBudget);
+      document.getElementById('btnAddPlan').addEventListener('click', addPlanItem);
+      document.getElementById('btnClearPlan').addEventListener('click', clearPlan);
+      document.getElementById('btnAddCart').addEventListener('click', addDirectCart);
+      document.getElementById('btnFinishPurchase').addEventListener('click', finishPurchase);
+      document.getElementById('btnClearHistory').addEventListener('click', clearHistory);
+      document.getElementById('btnExport').addEventListener('click', exportData);
+      document.getElementById('btnReset').addEventListener('click', resetAllData);
+
+      document.querySelectorAll('.nav-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchTab(btn.getAttribute('data-tab'));
         });
       });
-    }
 
-    updateConnectionStatus();
-    loadState();
+      document.getElementById('planList').addEventListener('click', function (ev) {
+        const btn = ev.target.closest('button');
+        if (!btn) return;
+        const action = btn.getAttribute('data-action');
+        const id = btn.getAttribute('data-id');
+        if (action === 'to-cart') movePlanToCart(id);
+        if (action === 'del-plan') removePlanItem(id);
+      });
+
+      document.getElementById('cartList').addEventListener('click', function (ev) {
+        const btn = ev.target.closest('button');
+        if (!btn) return;
+        const action = btn.getAttribute('data-action');
+        const id = btn.getAttribute('data-id');
+        if (action === 'dec-cart') changeCartQty(id, -1);
+        if (action === 'inc-cart') changeCartQty(id, 1);
+      });
+
+      window.addEventListener('online', updateConnectionStatus);
+      window.addEventListener('offline', updateConnectionStatus);
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js').catch(function () {});
+        });
+      }
+
+      updateConnectionStatus();
+      loadState();
+    })();
   </script>
 </body>
 </html>
