@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#FF6B6B" />
+  <title>Mi Mercado Smart</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --pastel-red: #FF6B6B;
+      --pastel-red-light: #FF8E8E;
+      --pastel-orange: #FFA053;
+      --pastel-orange-light: #FFB87D;
+      --pastel-blue: #5DA9E9;
+      --pastel-blue-light: #82C0F5;
+
+      --bg: #F9FBFC;
+      --card: #FFFFFF;
+      --text: #2C3E50;
+      --muted: #7F8C8D;
+      --border: #EBF0F5;
+      --success-pastel: #6ED3A6;
+      --danger-pastel: #FF7675;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 85px; }
+
+    .top-bar {
+      position: sticky; top: 0; z-index: 100;
+      background: linear-gradient(135deg, var(--pastel-red), var(--pastel-orange));
+      color: #fff; padding: 14px 16px;
+      box-shadow: 0 4px 12px rgba(255, 107, 107, 0.15);
+      transition: background 0.3s ease;
+    }
+    .top-bar.warning { background: linear-gradient(135deg, var(--pastel-orange), #FFB87D); }
+    .top-bar.danger { background: linear-gradient(135deg, var(--pastel-red), #FF7675); }
+
+    .top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .app-title { font-size: 1.05rem; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+    .offline-badge { font-size: 0.7rem; background: rgba(255,255,255,0.25); padding: 3px 8px; border-radius: 12px; font-weight: 600; }
+
+    .balance-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: rgba(255,255,255,0.15); padding: 10px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2); }
+    .bal-box small { display: block; font-size: 0.72rem; opacity: 0.9; text-transform: uppercase; letter-spacing: 0.4px; }
+    .bal-box strong { font-size: 1.25rem; font-weight: 800; display: block; margin-top: 2px; }
+    .bal-box span { font-size: 0.78rem; opacity: 0.9; }
+
+    .progress-wrap { background: rgba(255,255,255,0.25); height: 6px; border-radius: 99px; margin-top: 10px; overflow: hidden; }
+    .progress-bar { height: 100%; background: #fff; width: 0%; transition: width 0.3s ease; }
+
+    .tabs {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+      background: var(--card); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 6px 0; box-shadow: 0 -2px 10px rgba(0,0,0,0.03);
+    }
+    .tab-btn {
+      background: none; border: none; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 0.72rem; font-weight: 600; padding: 6px 2px; cursor: pointer;
+    }
+    .tab-btn.active { color: var(--pastel-red); }
+    .tab-icon { font-size: 1.2rem; }
+
+    .container { padding: 16px; max-width: 540px; margin: 0 auto; }
+    .section { display: none; }
+    .section.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card { background: var(--card); border-radius: 16px; padding: 16px; margin-bottom: 14px; box-shadow: 0 4px 14px rgba(0,0,0,0.02); border: 1px solid var(--border); }
+    .card h2 { font-size: 1.05rem; margin-bottom: 12px; color: var(--pastel-blue); display: flex; align-items: center; gap: 6px; }
+
+    label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    input, select {
+      width: 100%; padding: 11px 12px; border: 1.5px solid var(--border);
+      border-radius: 10px; font-size: 1rem; margin-bottom: 12px; outline: none; background: #fff;
+      color: var(--text);
+    }
+    input:focus, select:focus { border-color: var(--pastel-blue); }
+
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .row-3 { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 8px; }
+
+    .btn {
+      width: 100%; padding: 12px; border: none; border-radius: 10px;
+      font-size: 0.95rem; font-weight: 700; cursor: pointer; transition: transform 0.1s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--pastel-red); color: #fff; }
+    .btn-accent { background: var(--pastel-blue); color: #fff; }
+    .btn-orange { background: var(--pastel-orange); color: #fff; }
+    .btn-danger { background: #FFEAEA; color: var(--danger-pastel); }
+    .btn-sm { padding: 7px 11px; font-size: 0.82rem; width: auto; }
+
+    .item-list { list-style: none; }
+    .item-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 11px 0; border-bottom: 1px solid var(--border); gap: 8px;
+    }
+    .item-row:last-child { border-bottom: none; }
+    .item-info { flex: 1; }
+    .item-name { font-weight: 600; font-size: 0.95rem; }
+    .item-name.done { text-decoration: line-through; color: var(--muted); opacity: 0.6; }
+    .item-meta { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .item-price { font-weight: 700; color: var(--pastel-blue); font-size: 0.98rem; text-align: right; }
+
+    .chip-list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .chip {
+      background: #EBF5FE; color: var(--pastel-blue); border: none;
+      padding: 6px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    }
+
+    .empty-state { text-align: center; color: var(--muted); padding: 24px 10px; font-size: 0.9rem; }
+    .history-card { border-left: 4px solid var(--pastel-red); }
+    .history-header { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 6px; }
+    .history-items { font-size: 0.83rem; color: var(--muted); line-height: 1.4; }
+  </style>
+</head>
+<body>
+
+  <header class="top-bar" id="topBar">
+    <div class="top-row">
+      <div class="app-title">🛒 Mi Mercado Smart</div>
+      <div class="offline-badge" id="netStatus">Sin Internet</div>
+    </div>
+    <div class="balance-grid">
+      <div class="bal-box">
+        <small>Te queda disponible</small>
+        <strong id="dispRemaining">0.00</strong>
+        <span id="dispRemainingAlt"></span>
+      </div>
+      <div class="bal-box">
+        <small>Llevas gastado</small>
+        <strong id="dispSpent">0.00</strong>
+        <span id="dispSpentAlt"></span>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section id="sec-budget" class="section active">
+      <div class="card">
+        <h2>💰 Configurar Presupuesto</h2>
+        <div class="row-2">
+          <div>
+            <label>Moneda principal</label>
+            <select id="currencySelect">
+              <option value="Bs.">Bolívares (Bs.)</option>
+              <option value="$">Dólares ($)</option>
+            </select>
+          </div>
+          <div>
+            <label>Tasa del día (opcional)</label>
+            <input type="number" id="rateInput" step="0.01" placeholder="Ej: 45.50" />
+          </div>
+        </div>
+        <label>¿Cuánto dinero tienes disponible en tu cuenta?</label>
+        <input type="number" id="budgetInput" step="0.01" placeholder="Ej: 2500.00" />
+        <button class="btn btn-primary" onclick="saveBudget()">Guardar Presupuesto</button>
+      </div>
+
+      <div class="card">
+        <h2>⚡ Acciones Rápidas</h2>
+        <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 12px;">
+          Prepara tu lista antes de salir o ve directo al carrito para ir anotando precios.
+        </p>
+        <div class="row-2">
+          <button class="btn btn-accent" onclick="switchTab('sec-list')">Ir a Mi Lista</button>
+          <button class="btn btn-orange" onclick="switchTab('sec-cart')">Ir al Carrito</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-list" class="section">
+      <div class="card">
+        <h2>📝 Lista de lo que necesito</h2>
+        <div class="row-3">
+          <input type="text" id="planName" placeholder="Ej: Harina PAN" />
+          <input type="number" id="planQty" value="1" min="1" step="0.1" placeholder="Cant." />
+          <button class="btn btn-primary" onclick="addPlanItem()">+</button>
+        </div>
+        <ul class="item-list" id="planList"></ul>
+        <div id="planEmpty" class="empty-state">Tu lista está vacía. Agrega lo que vas a comprar.</div>
+      </div>
+    </section>
+
+    <section id="sec-cart" class="section">
+      <div class="card">
+        <h2>🛍️ Agregar Producto al Carrito</h2>
+
+        <div id="quickChipsWrap" style="display:none;">
+          <label>Toca un producto de tu lista para ponerle precio:</label>
+          <div class="chip-list" id="quickChips"></div>
+        </div>
+
+        <label>Producto</label>
+        <input type="text" id="cartName" placeholder="Ej: Arroz 1kg" />
+
+        <div class="row-2">
+          <div>
+            <label>Precio Unitario (<span id="lblCurr">Bs.</span>)</label>
+            <input type="number" id="cartPrice" step="0.01" inputmode="decimal" placeholder="0.00" />
+          </div>
+          <div>
+            <label>Cantidad</label>
+            <input type="number" id="cartQty" value="1" step="0.1" inputmode="decimal" />
+          </div>
+        </div>
+        <button class="btn btn-accent" onclick="addToCart()">+ Sumar al Carrito</button>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h2 style="margin:0;">Productos en el Carrito (<span id="cartCount">0</span>)</h2>
+          <button class="btn btn-danger btn-sm" onclick="clearCart()">Vaciar</button>
+        </div>
+        <ul class="item-list" id="cartList"></ul>
+        <div id="cartEmpty" class="empty-state">Aún no has metido nada al carrito.</div>
+
+        <div id="finishWrap" style="margin-top:16px; display:none;">
+          <label>Nombre del comercio / mercado (opcional)</label>
+          <input type="text" id="storeName" placeholder="Ej: Supermercado Central" />
+          <button class="btn btn-primary" onclick="finishPurchase()">✅ Finalizar y Guardar en Historial</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-history" class="section">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h2 style="margin:0;">📜 Historial de Compras</h2>
+          <button class="btn btn-danger btn-sm" onclick="clearHistory()">Borrar todo</button>
+        </div>
+        <div id="historyContainer"></div>
+        <div id="historyEmpty" class="empty-state">Aquí aparecerán tus compras finalizadas con fecha y precios.</div>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-target="sec-budget" onclick="switchTab('sec-budget')">
+      <span class="tab-icon">💰</span>Presupuesto
+    </button>
+    <button class="tab-btn" data-target="sec-list" onclick="switchTab('sec-list')">
+      <span class="tab-icon">📝</span>Mi Lista
+    </button>
+    <button class="tab-btn" data-target="sec-cart" onclick="switchTab('sec-cart')">
+      <span class="tab-icon">🛒</span>Carrito
+    </button>
+    <button class="tab-btn" data-target="sec-history" onclick="switchTab('sec-history')">
+      <span class="tab-icon">📜</span>Historial
+    </button>
+  </nav>
+
+  <script>
+    let state = JSON.parse(localStorage.getItem('mercadoSmart_v1')) || {
+      budget: 0,
+      currency: 'Bs.',
+      rate: 0,
+      plan: [],
+      cart: [],
+      history: []
+    };
+
+    function persist() {
+      localStorage.setItem('mercadoSmart_v1', JSON.stringify(state));
+      renderAll();
+    }
+
+    function switchTab(id) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelector(`.tab-btn[data-target="${id}"]`).classList.add('active');
+    }
+
+    function saveBudget() {
+      state.currency = document.getElementById('currencySelect').value;
+      state.rate = parseFloat(document.getElementById('rateInput').value) || 0;
+      state.budget = parseFloat(document.getElementById('budgetInput').value) || 0;
+      persist();
+      alert('Presupuesto actualizado');
+    }
+
+    function addPlanItem() {
+      const name = document.getElementById('planName').value.trim();
+      const qty = parseFloat(document.getElementById('planQty').value) || 1;
+      if (!name) return;
+      state.plan.push({ id: Date.now(), name, qty, bought: false });
+      document.getElementById('planName').value = '';
+      document.getElementById('planQty').value = '1';
+      persist();
+    }
+
+    function togglePlanItem(id) {
+      const item = state.plan.find(i => i.id === id);
+      if (item) item.bought = !item.bought;
+      persist();
+    }
+
+    function removePlanItem(id) {
+      state.plan = state.plan.filter(i => i.id !== id);
+      persist();
+    }
+
+    function selectFromPlan(id) {
+      const item = state.plan.find(i => i.id === id);
+      if (!item) return;
+      document.getElementById('cartName').value = item.name;
+      document.getElementById('cartQty').value = item.qty;
+      document.getElementById('cartPrice').focus();
+    }
+
+    function addToCart() {
+      const name = document.getElementById('cartName').value.trim() || 'Producto';
+      const price = parseFloat(document.getElementById('cartPrice').value);
+      const qty = parseFloat(document.getElementById('cartQty').value) || 1;
+      if (isNaN(price) || price <= 0) {
+        alert('Escribe un precio válido');
+        return;
+      }
+
+      state.cart.unshift({ id: Date.now(), name, price, qty, subtotal: price * qty });
+
+      const match = state.plan.find(p => !p.bought && p.name.toLowerCase() === name.toLowerCase());
+      if (match) match.bought = true;
+
+      document.getElementById('cartName').value = '';
+      document.getElementById('cartPrice').value = '';
+      document.getElementById('cartQty').value = '1';
+      persist();
+    }
+
+    function removeCartItem(id) {
+      state.cart = state.cart.filter(i => i.id !== id);
+      persist();
+    }
+
+    function clearCart() {
+      if (state.cart.length === 0) return;
+      if (confirm('¿Vaciar todos los productos del carrito actual?')) {
+        state.cart = [];
+        persist();
+      }
+    }
+
+    function finishPurchase() {
+      if (state.cart.length === 0) return;
+      const total = state.cart.reduce((acc, item) => acc + item.subtotal, 0);
+      const store = document.getElementById('storeName').value.trim() || 'Mercado';
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('es-VE', { day: '2-digit', month: '2-digit', year: 'numeric' }) +
+                      ' ' + now.toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit' });
+
+      state.history.unshift({
+        id: Date.now(),
+        date: dateStr,
+        store,
+        currency: state.currency,
+        rate: state.rate,
+        total,
+        items: [...state.cart]
+      });
+
+      state.budget = Math.max(0, state.budget - total);
+      state.cart = [];
+      document.getElementById('storeName').value = '';
+      persist();
+      switchTab('sec-history');
+    }
+
+    function repeatListFromHistory(id) {
+      const entry = state.history.find(h => h.id === id);
+      if (!entry) return;
+      entry.items.forEach(it => {
+        state.plan.push({ id: Date.now() + Math.random(), name: it.name, qty: it.qty, bought: false });
+      });
+      persist();
+      switchTab('sec-list');
+    }
+
+    function clearHistory() {
+      if (state.history.length === 0) return;
+      if (confirm('¿Borrar todo el historial de compras?')) {
+        state.history = [];
+        persist();
+      }
+    }
+
+    function formatAlt(amount) {
+      if (!state.rate || state.rate <= 0) return '';
+      if (state.currency === 'Bs.') {
+        return `≈ $ ${(amount / state.rate).toFixed(2)}`;
+      } else {
+        return `≈ Bs. ${(amount * state.rate).toFixed(2)}`;
+      }
+    }
+
+    function renderAll() {
+      document.getElementById('currencySelect').value = state.currency;
+      document.getElementById('rateInput').value = state.rate || '';
+      document.getElementById('budgetInput').value = state.budget || '';
+      document.getElementById('lblCurr').textContent = state.currency;
+
+      const spent = state.cart.reduce((sum, i) => sum + i.subtotal, 0);
+      const remaining = state.budget - spent;
+
+      document.getElementById('dispRemaining').textContent = `${state.currency} ${remaining.toFixed(2)}`;
+      document.getElementById('dispRemainingAlt').textContent = formatAlt(remaining);
+      document.getElementById('dispSpent').textContent = `${state.currency} ${spent.toFixed(2)}`;
+      document.getElementById('dispSpentAlt').textContent = formatAlt(spent);
+
+      const topBar = document.getElementById('topBar');
+      const progressBar = document.getElementById('progressBar');
+      topBar.classList.remove('warning', 'danger');
+
+      if (state.budget > 0) {
+        const pct = Math.min(100, (spent / state.budget) * 100);
+        progressBar.style.width = `${pct}%`;
+        if (remaining < 0) topBar.classList.add('danger');
+        else if (pct >= 80) topBar.classList.add('warning');
+      } else {
+        progressBar.style.width = '0%';
+      }
+
+      const planList = document.getElementById('planList');
+      planList.innerHTML = '';
+      document.getElementById('planEmpty').style.display = state.plan.length ? 'none' : 'block';
+      state.plan.forEach(item => {
+        const li = document.createElement('li');
+        li.className = 'item-row';
+        li.innerHTML = `
+          <div class="item-info" onclick="togglePlanItem(${item.id})" style="cursor:pointer;">
+            <div class="item-name ${item.bought ? 'done' : ''}">${item.bought ? '✅' : '⬜'} ${item.name}</div>
+            <div class="item-meta">Cantidad: ${item.qty}</div>
+          </div>
+          <button class="btn btn-danger btn-sm" onclick="removePlanItem(${item.id})">✕</button>
+        `;
+        planList.appendChild(li);
+      });
+
+      const pending = state.plan.filter(i => !i.bought);
+      const chipsWrap = document.getElementById('quickChipsWrap');
+      const chipsDiv = document.getElementById('quickChips');
+      chipsDiv.innerHTML = '';
+      if (pending.length > 0) {
+        chipsWrap.style.display = 'block';
+        pending.forEach(p => {
+          const b = document.createElement('button');
+          b.className = 'chip';
+          b.textContent = `+ ${p.name} (${p.qty})`;
+          b.onclick = () => selectFromPlan(p.id);
+          chipsDiv.appendChild(b);
+        });
+      } else {
+        chipsWrap.style.display = 'none';
+      }
+
+      const cartList = document.getElementById('cartList');
+      cartList.innerHTML = '';
+      document.getElementById('cartCount').textContent = state.cart.length;
+      document.getElementById('cartEmpty').style.display = state.cart.length ? 'none' : 'block';
+      document.getElementById('finishWrap').style.display = state.cart.length ? 'block' : 'none';
+
+      state.cart.forEach(item => {
+        const li = document.createElement('li');
+        li.className = 'item-row';
+        li.innerHTML = `
+          <div class="item-info">
+            <div class="item-name">${item.name}</div>
+            <div class="item-meta">${item.qty} × ${state.currency} ${item.price.toFixed(2)}</div>
+          </div>
+          <div class="item-price">${state.currency} ${item.subtotal.toFixed(2)}</div>
+          <button class="btn btn-danger btn-sm" onclick="removeCartItem(${item.id})">✕</button>
+        `;
+        cartList.app
